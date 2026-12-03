@@ -190,7 +190,7 @@ cargo bench --features performance-bench --bench benchmarks --locked
 
 需要单独测量时，可在基准命令后添加 `-- whitelist` 等分组；支持 `all`、`protocol`、`whitelist`、`udp`、`tcp`，可同时指定多个分组。
 
-发布工作流使用 UPX 压缩 Linux amd64 和 arm64 二进制文件，并在打包前验证压缩后的程序能够运行。
+发布工作流为 Linux amd64 和 arm64 构建静态链接程序，验证程序能够运行后直接打包为 `tar.gz`，不对二进制执行 UPX 压缩。Docker 镜像复用发行包中的程序。
 
 ## 许可
 
